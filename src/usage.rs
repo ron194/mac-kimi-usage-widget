@@ -1,5 +1,6 @@
 use chrono::{DateTime, Local, NaiveDate, Utc};
 use serde::Deserialize;
+use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
@@ -40,7 +41,6 @@ pub struct AggregatedUsage {
     pub total_input_cache_creation: u64,
     pub today_total: u64,
     pub last_7_days_total: u64,
-    pub daily_totals: HashMap<NaiveDate, u64>,
 }
 
 impl AggregatedUsage {
@@ -223,7 +223,7 @@ pub fn load_detailed_usage(base_dir: &Path) -> DetailedUsage {
         .map(|(session_id, agents_map)| {
             let mut categories = CategoryBreakdown::default();
             let mut agents: Vec<AgentUsage> = agents_map.into_values().collect();
-            agents.sort_by(|a, b| b.categories.total().cmp(&a.categories.total()));
+            agents.sort_by_key(|agent| Reverse(agent.categories.total()));
 
             for agent in &agents {
                 categories.input_other += agent.categories.input_other;
@@ -241,7 +241,7 @@ pub fn load_detailed_usage(base_dir: &Path) -> DetailedUsage {
         .collect();
     detailed
         .sessions
-        .sort_by(|a, b| b.categories.total().cmp(&a.categories.total()));
+        .sort_by_key(|session| Reverse(session.categories.total()));
 
     detailed
 }
@@ -255,7 +255,6 @@ pub fn load_usage(base_dir: &Path) -> AggregatedUsage {
         total_input_cache_creation: detailed.categories.input_cache_creation,
         today_total: detailed.today_total,
         last_7_days_total: detailed.last_7_days_total,
-        daily_totals: detailed.daily_totals,
     }
 }
 
