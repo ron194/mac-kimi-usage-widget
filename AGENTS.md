@@ -4,7 +4,7 @@
 
 `kimi-usage-widget` is a lightweight, native macOS menu-bar application written in Rust. It displays Kimi Code usage information in the macOS menu bar and a dropdown menu.
 
-- **Language**: Rust (edition 2024, requires Rust 1.85+)
+- **Language**: Rust (edition 2024, requires Rust 1.92+)
 - **Platform**: macOS (the interactive API-key prompt is macOS-only)
 - **License**: MIT
 - **Repository layout**: Standard Cargo project with source under `src/` and a single binary crate.

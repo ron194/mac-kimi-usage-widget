@@ -130,17 +130,16 @@ fn quota_from_value(data: &Value) -> QuotaStats {
     let mut window_remaining = 0;
     let mut window_duration_minutes = 0;
 
-    if let Some(Value::Array(limits)) = data.get("limits") {
-        if let Some(first) = limits.first() {
-            if let Some(detail) = first.get("detail") {
-                window_used = detail.get("used").and_then(value_to_u64).unwrap_or(0);
-                window_limit = detail.get("limit").and_then(value_to_u64).unwrap_or(0);
-                window_remaining = detail.get("remaining").and_then(value_to_u64).unwrap_or(0);
-            }
-            if let Some(window) = first.get("window") {
-                window_duration_minutes =
-                    window.get("duration").and_then(value_to_u64).unwrap_or(0);
-            }
+    if let Some(Value::Array(limits)) = data.get("limits")
+        && let Some(first) = limits.first()
+    {
+        if let Some(detail) = first.get("detail") {
+            window_used = detail.get("used").and_then(value_to_u64).unwrap_or(0);
+            window_limit = detail.get("limit").and_then(value_to_u64).unwrap_or(0);
+            window_remaining = detail.get("remaining").and_then(value_to_u64).unwrap_or(0);
+        }
+        if let Some(window) = first.get("window") {
+            window_duration_minutes = window.get("duration").and_then(value_to_u64).unwrap_or(0);
         }
     }
 

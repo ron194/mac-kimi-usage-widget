@@ -3,7 +3,7 @@
 A lightweight macOS menu-bar app written in Rust that displays Kimi Code usage.
 
 ![CI](https://github.com/rontam/kimi-usage-widget/actions/workflows/ci.yml/badge.svg)
-![Rust](https://img.shields.io/badge/rust-1.85%2B-orange)
+![Rust](https://img.shields.io/badge/rust-1.92%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ## Features
@@ -77,7 +77,7 @@ The environment variable overrides the config file.
 ## Requirements
 
 - macOS 11 (Big Sur) or later
-- Rust 1.85 or later (only for building from source)
+- Rust 1.92 or later (only for building from source)
 - Kimi Code API key (for live quota)
 
 ## Build from source

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated all dependencies to their latest versions: `chrono` 0.4.46, `dirs` 7.0.0, `reqwest` 0.13.5, `serde` 1.0.230, `serde_json` 1.0.157, `tao` 0.38.0, `toml` 1.2.3, `tray-icon` 0.28.0, and `tempfile` 3.27.0.
+- Raised the minimum supported Rust version to 1.92 (required by `tao` 0.38 and `tray-icon` 0.28).
+
 ## [0.2.0] - 2026-06-27
 
 ### Added
